@@ -6,7 +6,7 @@ import {
   intentViewOf, knownWalletReason, NOT_CONFIGURED, parseIntentAsk, planRules, walletReason, walletRetryable, walletViewOf,
 } from '@/lib/agent-wallet';
 import { isFullAccessKey } from '@/lib/nep413';
-import { DEFAULT_RPC, NETWORK } from '@/lib/network';
+import { serverRpcs } from '@/lib/network';
 import {
   fundFromWallet, getTask, getWallet, OrchestratorDown, OrchestratorError, submitWalletIntent, walletIntent,
 } from '@/lib/server/orchestrator';
@@ -16,7 +16,7 @@ export type Out = { status: number; body: Record<string, unknown> };
 /** The calls the routes make, so a test can stand in for NEAR. */
 export type Deps = { fullAccess: (account: string, publicKey: string) => Promise<boolean> };
 export const liveDeps: Deps = {
-  fullAccess: (account, key) => isFullAccessKey(account, key, process.env.WEB_NEAR_RPC_URL ?? DEFAULT_RPC[NETWORK]),
+  fullAccess: (account, key) => isFullAccessKey(account, key, serverRpcs()),
 };
 
 const ok = (body: object): Out => ({ status: 200, body: body as Record<string, unknown> });

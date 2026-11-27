@@ -60,3 +60,14 @@ test('only a FullAccess key on the account signs in', async () => {
   assert.equal(await isFullAccessKey('alice.testnet', REF.publicKey, 'http://rpc', rpc({ result: { permission: { FunctionCall: {} } } })), false);
   assert.equal(await isFullAccessKey('alice.testnet', REF.publicKey, 'http://rpc', rpc({ error: { cause: { name: 'UNKNOWN_ACCESS_KEY' } } })), false);
 });
+
+test('isFullAccessKey asks the next RPC when one times out or errors, and throws only when none answers', async () => {
+  const seen: string[] = [];
+  const by = (answers: Record<string, () => Response>) => (async (url: string) => { seen.push(url); return answers[url](); }) as unknown as typeof fetch;
+  const ok = () => new Response(JSON.stringify({ result: { permission: 'FullAccess' } }));
+  const down = () => { throw new Error('The operation was aborted due to timeout'); };
+  assert.equal(await isFullAccessKey('alice.near', REF.publicKey, ['http://a', 'http://b'], by({ 'http://a': down, 'http://b': ok })), true);
+  assert.deepEqual(seen, ['http://a', 'http://b']);
+  assert.equal(await isFullAccessKey('alice.near', REF.publicKey, ['http://a', 'http://b'], by({ 'http://a': () => new Response('', { status: 503 }), 'http://b': ok })), true);
+  await assert.rejects(isFullAccessKey('alice.near', REF.publicKey, ['http://a'], by({ 'http://a': down })), /timeout/);
+});

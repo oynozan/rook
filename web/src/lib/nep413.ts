@@ -65,17 +65,24 @@ export function signatureValid(input: { publicKey: string; signature: string; me
  * Asks NEAR whether `publicKey` is a full-access key of `accountId`. A valid signature alone only proves someone holds
  * some key; this is what proves it is this account's key. Function-call keys can't sign in (NEP-413 requires full access).
  */
-export async function isFullAccessKey(accountId: string, publicKey: string, rpcUrl: string, fetchImpl: typeof fetch = fetch): Promise<boolean> {
-  const r = await fetchImpl(rpcUrl, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 'rook-signin', method: 'query', params: { request_type: 'view_access_key', finality: 'final', account_id: accountId, public_key: publicKey } }),
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!r.ok) throw new Error(`NEAR RPC answered HTTP ${r.status}`);
-  const j = await r.json();
-  if (j.error) return false; // unknown account or key
-  return j.result?.permission === 'FullAccess';
+export async function isFullAccessKey(accountId: string, publicKey: string, rpcUrls: string | string[], fetchImpl: typeof fetch = fetch): Promise<boolean> {
+  // Each RPC in turn until one answers: a free RPC that throttles the server must not stop every sign-in.
+  let last: unknown;
+  for (const url of [rpcUrls].flat()) {
+    try {
+      const r = await fetchImpl(url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 'rook-signin', method: 'query', params: { request_type: 'view_access_key', finality: 'final', account_id: accountId, public_key: publicKey } }),
+        signal: AbortSignal.timeout(6_000),
+      });
+      if (!r.ok) throw new Error(`NEAR RPC answered HTTP ${r.status}`);
+      const j = await r.json();
+      if (j.error) return false; // unknown account or key
+      return j.result?.permission === 'FullAccess';
+    } catch (e) { last = e; }
+  }
+  throw last;
 }
 
 /** NEAR account ids: 2 to 64 chars of lowercase letters, digits and - _ . separators, or a 64-hex implicit account. */
