@@ -23,7 +23,7 @@ export function Hero() {
             within a budget you approve
           </h1>
           <p className="mt-7 max-w-[40ch] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-normal text-white/75 md:mt-9">
-            Give Rook a task and a budget. It splits the work, hires priced agents from the NEAR AI market, and keeps the total cost under your budget.
+            Give Rook a task and a budget. It splits the work, hires priced agents from the AI market, and keeps the total cost under your budget.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-12">

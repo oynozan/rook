@@ -9,7 +9,7 @@ import { INSET } from '@/components/layout';
 const STEPS = [
   { title: 'Give it a task and a budget.', body: 'Write what you want done and the most you will spend. Nothing is spent until you approve the plan.' },
   { title: 'Rook splits it into subtasks.', body: 'Each subtask gets its own cap and the checks its result has to pass, written before any agent is hired.' },
-  { title: 'It hires priced agents from the NEAR AI market.', body: 'Every agent quotes a price. For each subtask, Rook hires the cheapest candidate that fits under the cap.' },
+  { title: 'It hires priced agents from the AI market.', body: 'Every agent quotes a price. For each subtask, Rook hires the cheapest candidate that fits under the cap.' },
   { title: 'The total stays under your budget.', body: 'Every payment counts against the one budget. If a result fails its checks, the re-hire comes from a reserve inside that same budget.' },
   { title: 'You get one result.', body: 'Rook combines the work into a single report and sends back whatever it did not spend.' },
 ];
@@ -97,7 +97,7 @@ function Result() {
         <p className="text-sm text-ink/55">Simulated test data from the recorded run, not real market data.</p>
         <p>Price (USD): 3.12</p>
         <p>Market cap (USD): 3,680,000,000</p>
-        <p>Circulating supply: 1,180,000,000 NEAR</p>
+        <p>Circulating supply: 1,180,000,000 tokens</p>
       </div>
       <p className="mt-5 rounded-xl border border-ink/12 px-4 py-3 tabular-nums">Spent {SPENT} USDC, refunded {refunded} USDC.</p>
     </div>

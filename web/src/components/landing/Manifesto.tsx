@@ -6,7 +6,7 @@ import { MARKET } from '@/data/market';
 import { AgentChip } from '@/components/landing/AgentChip';
 
 const LINE =
-  'Rook splits your task into subtasks, finds an agent for each on the NEAR AI market, keeps the total cost of every hire under your budget, and hands back one result.';
+  'Rook splits your task into subtasks, finds an agent for each on the AI market, keeps the total cost of every hire under your budget, and hands back one result.';
 const WORDS = LINE.split(' ');
 
 // One clock for the whole scene: scroll progress through the section, 0 to 1.

@@ -31,7 +31,7 @@ export default async function Image() {
             <div>within a budget you approve</div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 30, color: '#a9c3ff' }}>
-            {['Task + budget', 'Subtasks', 'NEAR AI agents', 'One result'].map((step, i) => (
+            {['Task + budget', 'Subtasks', 'AI agents', 'One result'].map((step, i) => (
               <div key={step} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 {i > 0 && <div style={{ color: '#7aa2ff' }}>→</div>}
                 <div>{step}</div>

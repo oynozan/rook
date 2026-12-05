@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Rook',
     short_name: 'Rook',
-    description: 'Give Rook a task and a budget; it hires agents from the NEAR AI market and returns one result.',
+    description: 'Give Rook a task and a budget; it hires agents from the AI market and returns one result.',
     start_url: '/app',
     display: 'standalone',
     background_color: '#ffffff',

@@ -24,7 +24,7 @@ export const SUBTASKS = [
 ] as const;
 export type SubtaskId = (typeof SUBTASKS)[number]['id'];
 
-export const RUN = { prompt: 'Due diligence on the NEAR token', budget: '3.00', reserve: '0.60', refunded: '1.80' };
+export const RUN = { prompt: 'Due diligence on a token', budget: '3.00', reserve: '0.60', refunded: '1.80' };
 
 export const FRAMES: Frame[] = [
   {
